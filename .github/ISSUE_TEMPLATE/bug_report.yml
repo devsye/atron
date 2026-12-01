@@ -1,0 +1,29 @@
+name: Bug report / گزارش باگ
+description: Something is not working / مشکلی پیش آمده
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ Never paste tokens, passwords, subscription links or user data. / هرگز توکن، پسورد یا لینک ساب نگذارید."
+  - type: input
+    id: version
+    attributes: { label: ATRON version, placeholder: "1.1.0" }
+    validations: { required: true }
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options: [systemd, Docker, Termux]
+    validations: { required: true }
+  - type: input
+    id: panel
+    attributes: { label: PasarGuard panel version }
+  - type: textarea
+    id: what
+    attributes: { label: What happened? / چه اتفاقی افتاد؟ }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (redacted) / لاگ
+      render: shell

@@ -1,0 +1,11 @@
+name: Feature request / پیشنهاد قابلیت
+description: Suggest an idea / ایده‌ای دارید؟
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What do you need? / چه چیزی نیاز دارید؟ }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why is it useful? / چرا مفید است؟ }

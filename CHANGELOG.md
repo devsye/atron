@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0] - 2026-12-01
+### Added
+- "⭐ Rate the project" button in the main menu (opens the GitHub repo) and `/star`
+- `/health` (uptime + panel reachability and latency), `/version`, `/backup_now`
+- Daily automatic local backups (keeps the last 7), weekly update check
+- Panel passwords encrypted at rest (Fernet; key in `data/.secret.key` or `ATRON_SECRET`)
+- Per-panel TLS verification (`verify_tls`, or `ATRON_VERIFY_TLS=1` globally)
+- Rotating log file `data/logs/atron.log`
+- GitHub Actions CI, Dependabot, issue/PR templates, SECURITY.md, CONTRIBUTING.md, unit tests
+### Fixed
+- Atomic JSON writes with `.bak`; corrupt data files are recovered or quarantined instead of silently reset
+- Data files are now mode 600
+- Panel API client retries transient network errors and 502/503/504 on GET
+
 ## v1.1 — report group hub
 - New: connect a Telegram forum group; the bot grabs the group ID automatically when you make it admin (or via `/setup`, `/id`, or manual ID).
 - Creates 10 topics: overview, charts, backups, users export, top users, panel status, alerts, trash, migration, operations log.

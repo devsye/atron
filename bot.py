@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """ATRON (آترون) - a Telegram bot for managing PasarGuard panels.
 
-Version 1.1 (report group hub)
+Version 1.2.0 (report group hub)
 Author: SYE - https://github.com/devsye
 License: MIT
 
@@ -626,6 +626,10 @@ def get_panel(pid):
         if p["id"] == pid:
             return p
 
+
+
+import atron_ext
+atron_ext.install(globals())
 
 # ================= helpers =================
 def esc(x):

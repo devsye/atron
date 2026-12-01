@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-compile:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt ruff
+      - name: Syntax check
+        run: python -m py_compile bot.py atron_ext.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Ruff (real errors only)
+        run: ruff check --select F --ignore F401,F403,F405 bot.py atron_ext.py
+      - name: Shell scripts
+        run: bash -n install.sh && for f in scripts/*.sh; do bash -n "$f"; done
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t atron:ci .
+
+  secrets-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if a Telegram bot token is committed
+        run: |
+          if grep -RIEn --exclude-dir=.git '[0-9]{8,10}:[A-Za-z0-9_-]{35}' . ; then
+            echo "Possible bot token found"; exit 1
+          fi

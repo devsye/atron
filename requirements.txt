@@ -4,4 +4,4 @@ requests>=2.31
 matplotlib>=3.7
 Pillow>=10.0
 arabic-reshaper>=3.0
-cryptography>=42
+cryptography>=50.0.2
